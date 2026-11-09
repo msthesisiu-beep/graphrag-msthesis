@@ -133,6 +133,57 @@ python .github/skills/thesis-ollama-kg-rag/scripts/04_ensemble_validation.py --r
 *Gate Acceptance Criteria: Fleiss' κ ≥ 0.60 (strong inter-rater agreement across 3 LLM judges).*
 *Outputs: `llm_ensemble_validation.jsonl` (per-question verdicts), `llm_ensemble_validation_report.json` (metrics), `llm_ensemble_disagreement_cases.jsonl` (analysis of disagreement).*
 
+For synthetic candidate triage, a separate ensemble review copy can be generated:
+```bash
+python .github/skills/thesis-ollama-kg-rag/scripts/16_ensemble_review_synthetic.py
+```
+This resumable pre-review uses the same three judge models and source passages, writing
+versioned outputs under `synthetic/ensemble-review-v2/<protocol-hash>/`: `questions_review_ensemble.csv`,
+`ensemble_review_raw.jsonl`, `protocol.json`, and `ensemble_review_report.json`.
+The hash covers the script implementation, prompt, schema, model digests, seed, and generation settings;
+the original ensemble outputs are not overwritten or reused. Judges solve without the answer key,
+return matching option text and a verbatim evidence quote, and use explicit shared label definitions.
+Judges list all directly supported options; multiple supported options must be flagged as ambiguous.
+Use `--limit 5` for a small comparison before running all candidates. Malformed, inconsistent,
+or truncated judgments get at most one corrective attempt using only their own response and the
+validation error. Every attempt is retained; unresolved errors are not counted as votes and are
+retried on rerun.
+Reports include per-judge distributions and raw pairwise agreement; undefined kappa is `null`.
+The judge models overlap with the generator/prior verifier, so agreement is not independent
+validation or proof of correctness. It preserves `manual_supported`, `manual_confidence`,
+and `reviewer_notes`; model recommendations do not count as human review or automatic acceptance.
+
+#### Separately labelled AI-triaged exploratory experiment
+
+When an AI-only exploratory methodology is explicitly chosen, run:
+```bash
+python .github/skills/thesis-ollama-kg-rag/scripts/17_run_ai_experiment.py --prepare-only
+python .github/skills/thesis-ollama-kg-rag/scripts/17_run_ai_experiment.py
+```
+This is not the human-gated final thesis runner. It combines automatically verified
+TeleQnA and synthetic candidates, checks source evidence, and deduplicates question text.
+Four- and five-option questions are reviewed blind by all three judges.
+All candidates remain in the experiment regardless of ensemble outcomes; disagreement
+subgroups are diagnostic, not evidence of correctness or an acceptance shortcut.
+The 0.60 ensemble threshold is unchanged and a failed gate remains reported as failed.
+Original datasets, review sheets, pilot results, and human gate fields are not changed.
+
+Outputs are isolated under `<work_dir>/ai_experiments/<manifest-hash>/`. Inputs and the
+development/test split are immutable and provenance-hashed. Prior pilot-run questions and
+the five rubric-development questions are development-only; exposure may increase the
+development fraction above its configured target. Semantic near-duplicates are not ruled out.
+An `EXPLORATORY_SPLIT.json` is produced, never human scores or a thesis `FROZEN.json`.
+The runner executes AI triage, KG extraction/verification/build, development-only
+calibration and variant selection, test conditions, RAGAS/triple evaluation, exploratory
+statistics, and explicitly labelled reports. Measured nondeterminism changes repeats to 3.
+Judges are batched model-by-model to avoid repeated model loading; review exports update
+every ten questions. Exploratory accuracy contrasts use per-question means across repeats,
+not repetitions as independent samples, and Holm correction across planned contrasts.
+Missing runs, evaluation scores, graph provenance, invalid answers, or budget violations
+prevent a completed report. `status.json` records the active stage or explicit failure.
+Rerun the same command to resume successful per-item work. Do not run it alongside another
+local model pipeline. No human-validated or confirmatory thesis conclusion is implied.
+
 ---
 
 ### Stage 6: Knowledge Graph Construction (Gate 7)

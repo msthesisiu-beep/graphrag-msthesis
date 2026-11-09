@@ -10,6 +10,7 @@ module = importlib.import_module("11_generate_questions")
 pilot = importlib.import_module("13_pilot20")
 review = importlib.import_module("14_review_questions")
 optimization = importlib.import_module("15_optimization_report")
+ensemble = importlib.import_module("04_ensemble_validation")
 runner = importlib.import_module("07_run_configs")
 
 
@@ -24,6 +25,19 @@ class FakeRaw:
 
 
 class QuestionGenerationTests(unittest.TestCase):
+    def test_ensemble_uses_validated_answers_and_cited_passages(self):
+        module.write_jsonl(work(self.cfg, "benchmark", "validated_answers.jsonl"), [{
+            "question_id": "q1", "question": "Which message?", "answer": 1,
+            "citations": [{"passage_id": "source-1", "quote_ok": True, "source_validated": True}],
+        }])
+        module.write_jsonl(work(self.cfg, "passages.jsonl"), [self.passage])
+
+        questions = ensemble.ensemble_questions(self.cfg)
+
+        self.assertEqual(len(questions), 1)
+        self.assertEqual(questions[0]["source"], "teleqna")
+        self.assertIn(self.passage["text"], questions[0]["passage"])
+
     def test_incomplete_repeat_still_runs_on_resume(self):
         cfg = self.cfg | {"kg": {"default_variant": {"triples": 10, "hops": 1, "share": 0.2}},
                           "run": {"repeats": 2}, "_config_sha256": "test-config"}

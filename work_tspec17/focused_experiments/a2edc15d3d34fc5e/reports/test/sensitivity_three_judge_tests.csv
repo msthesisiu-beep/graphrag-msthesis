@@ -1,0 +1,9 @@
+first,second,test,n,n_nonzero,delta_mean,delta_median,ci_95,ci_median_95,rank_biserial_r,p_raw,delta_percentage_points,ci_percentage_points,p_holm,significant_0.05
+C:t10-h1-g20:matched,A:-:matched,wilcoxon_signed_rank,30,0,0.0,0.0,"[0.0, 0.0]","[0.0, 0.0]",0.0,1.0,0.0,"[0.0, 0.0]",1.0,False
+C:t10-h1-g20:matched,B:-:-,wilcoxon_signed_rank,30,1,0.0333,0.0,"[0.0, 0.1]","[0.0, 0.0]",1.0,0.31731050786291415,3.3333333333333335,"[0.0, 10.0]",1.0,False
+C:t10-h1-g20:matched,D:t10-h1-g20:matched,wilcoxon_signed_rank,30,2,0.0667,0.0,"[0.0, 0.1667]","[0.0, 0.0]",1.0,0.15729920705028516,6.666666666666667,"[0.0, 16.666666666666664]",1.0,False
+C:t10-h1-g20:matched,RAND:t10-h1-g20:matched,wilcoxon_signed_rank,30,0,0.0,0.0,"[0.0, 0.0]","[0.0, 0.0]",0.0,1.0,0.0,"[0.0, 0.0]",1.0,False
+C:t10-h1-g20:matched,UNF:t10-h1-g20:matched,wilcoxon_signed_rank,30,1,0.0333,0.0,"[0.0, 0.1]","[0.0, 0.0]",1.0,0.31731050786291415,3.3333333333333335,"[0.0, 10.0]",1.0,False
+C:t10-h1-g10:matched,B:-:-,wilcoxon_signed_rank,30,1,0.0333,0.0,"[0.0, 0.1]","[0.0, 0.0]",1.0,0.31731050786291415,3.3333333333333335,"[0.0, 10.0]",1.0,False
+C:t10-h2-g10:matched,B:-:-,wilcoxon_signed_rank,30,1,0.0333,0.0,"[0.0, 0.1]","[0.0, 0.0]",1.0,0.31731050786291415,3.3333333333333335,"[0.0, 10.0]",1.0,False
+C:t20-h1-g10:matched,B:-:-,wilcoxon_signed_rank,30,1,0.0333,0.0,"[0.0, 0.1]","[0.0, 0.0]",1.0,0.31731050786291415,3.3333333333333335,"[0.0, 10.0]",1.0,False

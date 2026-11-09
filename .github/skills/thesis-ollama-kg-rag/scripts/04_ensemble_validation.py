@@ -93,8 +93,7 @@ SCHEMA = {
 
 def score_all_questions(cfg: dict) -> None:
     """Score all benchmark questions with 3-model ensemble."""
-    # Load all questions
-    questions = {q["question_id"]: q for q in read_jsonl(work(cfg, "questions_all.jsonl"))}
+    questions = {q["question_id"]: q for q in ensemble_questions(cfg)}
 
     # Load existing verdicts (only count successful ones as "done")
     output_file = work(cfg, "benchmark", "llm_ensemble_validation.jsonl")
@@ -105,11 +104,7 @@ def score_all_questions(cfg: dict) -> None:
             if r.get("status") == "ok" and all(j.get("status") == "ok" for j in r.get("judgments", [])):
                 existing[r["question_id"]] = r
 
-    # Collect unscored questions (teleqna + synthetic)
-    to_score = []
-    for qid, q in questions.items():
-        if qid not in existing and q.get("source") in ("teleqna", "synthetic"):
-            to_score.append((qid, q))
+    to_score = [(qid, q) for qid, q in questions.items() if qid not in existing]
 
     print(
         f"LLM Ensemble: {len(to_score)} questions to score "
@@ -126,7 +121,6 @@ def score_all_questions(cfg: dict) -> None:
 
     # Score with 3-model ensemble
     for qid, q in tqdm(to_score, desc="Scoring"):
-        t0 = time.perf_counter()
         judgments = []
         all_ok = True
 
@@ -245,6 +239,34 @@ def score_all_questions(cfg: dict) -> None:
         }
 
         append_jsonl(output_file, [rec])
+
+
+def ensemble_questions(cfg: dict) -> list[dict]:
+    """Join validated benchmark questions to their cited source passages."""
+    answers = read_jsonl(work(cfg, "benchmark", "validated_answers.jsonl"))
+    passages = {p["id"]: p for p in read_jsonl(work(cfg, "passages.jsonl"))}
+    prepared = []
+    for question in answers:
+        evidence = []
+        seen = set()
+        for citation in question.get("citations", []):
+            if citation.get("quote_ok") is False or citation.get("source_validated") is False:
+                continue
+            passage_id = citation.get("passage_id")
+            if passage_id in seen:
+                continue
+            source_passage = passages.get(passage_id)
+            if source_passage:
+                evidence.append(f"[{source_passage.get('header', passage_id)}]\n{source_passage['text']}")
+            elif citation.get("quote"):
+                evidence.append(f"[{citation.get('spec', '3GPP')} clause {citation.get('clause', 'unknown')}]\n{citation['quote']}")
+            seen.add(passage_id)
+            if len(evidence) == 5:
+                break
+        if evidence:
+            prepared.append(question | {"source": question.get("source", "teleqna"),
+                                       "passage": "\n\n".join(evidence)})
+    return prepared
 
 
 def compute_metrics(cfg: dict) -> dict:
