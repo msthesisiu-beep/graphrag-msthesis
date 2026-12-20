@@ -103,17 +103,25 @@ class Builder:
         return out
 
     # ------------------------------------------------ graph selection
+    def graph_candidates(self, seeds: set, qemb: np.ndarray, v: dict, selective: bool) -> list[tuple]:
+        cand = neighbourhood_edges(self.G, seeds, v["hops"], self.valid)
+        if selective and cand:
+            texts = [f"{d['s_name']} {d['relation'].replace('_', ' ')} {d['o_name']}" for _, d in cand]
+            embeddings = self.R.embed(texts)
+            if not np.isfinite(embeddings).all() or not np.isfinite(qemb).all():
+                raise RuntimeError("Non-finite embeddings in graph selection")
+            # Direct contraction avoids spurious BLAS floating-point flags on macOS.
+            sims = np.einsum("ij,j->i", embeddings, qemb, optimize=False)
+            cand = [cand[i] for i in sorted(range(len(cand)), key=lambda i: (-sims[i], cand[i][0]))]
+        return cand
+
     def select(self, seeds: set, qemb: np.ndarray, v: dict, cap: int, how: str = "selective",
                rng: np.random.Generator | None = None, count: int | None = None) -> list[dict]:
         if how == "random":
             order = [self.all_edges[i] for i in rng.permutation(len(self.all_edges))]
             limit = count
         else:
-            cand = neighbourhood_edges(self.G, seeds, v["hops"], self.valid)
-            if how == "selective" and cand:
-                texts = [f"{d['s_name']} {d['relation'].replace('_', ' ')} {d['o_name']}" for _, d in cand]
-                sims = self.R.embed(texts) @ qemb
-                cand = [cand[i] for i in sorted(range(len(cand)), key=lambda i: (-sims[i], cand[i][0]))]
+            cand = self.graph_candidates(seeds, qemb, v, how == "selective")
             order = [d for _, d in cand]
             limit = v["triples"] if how == "selective" else None
         out, used, seen = [], 0, set()
@@ -130,6 +138,29 @@ class Builder:
             out.append(d)
             used += c
         return out
+
+    def joint_fill(self, scored: list[tuple], triples: list[dict], cap: int, budget: int) -> list[tuple]:
+        items, used, gused = [], 0, 0
+        for iid, _ in scored:
+            kind, ref = iid.split("::", 1)
+            if kind == "g":
+                d = triples[int(ref)]
+                c = self.g_cost(d)
+                if gused + c <= cap and used + c <= budget:
+                    items.append(("g", d))
+                    used, gused = used + c, gused + c
+                continue
+            body = self.R.by_id[ref]["text"]
+            c = self.p_cost(ref, body)
+            if used + c <= budget:
+                items.append(("p", ref, body))
+                used += c
+                continue
+            trimmed = trim_to_tokens(self.cfg, body, budget - used - self.p_cost(ref, ""))
+            if trimmed:
+                items.append(("p", ref, trimmed))
+            break
+        return items
 
 
 def build_conditions(cfg, Bld: Builder, q, cands, B_ids, T_q, plan_variants, plan, qemb) -> list[dict]:
@@ -161,7 +192,7 @@ def build_conditions(cfg, Bld: Builder, q, cands, B_ids, T_q, plan_variants, pla
         t0 = time.perf_counter()
         seeds = Bld.linker.link(b_text)
         triples = Bld.select(seeds, qemb, v, cap)
-        t_kg = time.perf_counter() - t0
+        t_kg = time.perf_counter() - t0 + getattr(Bld, "selection_reuse_seconds", 0.0)
         g_items = [("g", d) for d in triples]
         meta = {"seeds": len(seeds), "graph_cap": cap}
         add("C", vn, "matched", Bld.fill(B_ids, T_q - cap) + g_items, t_kg, meta)
@@ -179,7 +210,7 @@ def build_conditions(cfg, Bld: Builder, q, cands, B_ids, T_q, plan_variants, pla
         t_r = time.perf_counter() - t0
         t0 = time.perf_counter()
         unf = Bld.select(Bld.linker.link(b_text), qemb, v, cap, how="unfiltered")
-        t_u = time.perf_counter() - t0
+        t_u = time.perf_counter() - t0 + getattr(Bld, "selection_reuse_seconds", 0.0)
         for name, trip, t in (("RAND", rand, t_r), ("UNF", unf, t_u)):
             g_items = [("g", d) for d in trip]
             add(name, vn, "matched", Bld.fill(B_ids, T_q - cap) + g_items, t, {"graph_cap": cap})
@@ -192,30 +223,15 @@ def build_conditions(cfg, Bld: Builder, q, cands, B_ids, T_q, plan_variants, pla
         t0 = time.perf_counter()
         seeds = Bld.linker.link(" ".join(R.by_id[p]["text"] for p in vec_ids))
         triples = Bld.select(seeds, qemb, v, T_q)  # cap applied in the joint fill below
+        reused_selection = getattr(Bld, "selection_reuse_seconds", 0.0)
         pool = [(f"p::{pid}", R.ptext(pid)) for pid in vec_ids] + \
                [(f"g::{i}", render_triple("G", d)[4:]) for i, d in enumerate(triples)]
+        joint_start = time.perf_counter()
         scored = R.rerank(q["question"], pool)
-        items, used, gused = [], 0, 0
-        for iid, _ in scored:
-            kind, ref = iid.split("::", 1)
-            if kind == "g":
-                d = triples[int(ref)]
-                c = Bld.g_cost(d)
-                if gused + c <= cap and used + c <= T_q:
-                    items.append(("g", d))
-                    used, gused = used + c, gused + c
-                continue
-            body = R.by_id[ref]["text"]
-            c = Bld.p_cost(ref, body)
-            if used + c <= T_q:
-                items.append(("p", ref, body))
-                used += c
-                continue
-            trimmed = trim_to_tokens(cfg, body, T_q - used - Bld.p_cost(ref, ""))
-            if trimmed:
-                items.append(("p", ref, trimmed))
-            break
-        add("D", vn, "matched", items, time.perf_counter() - t0, {"seeds": len(seeds), "graph_cap": cap})
+        t_joint_rerank = time.perf_counter() - joint_start
+        items = Bld.joint_fill(scored, triples, cap, T_q)
+        add("D", vn, "matched", items, time.perf_counter() - t0 + reused_selection,
+            {"seeds": len(seeds), "graph_cap": cap, "t_joint_rerank": t_joint_rerank})
     return conds
 
 

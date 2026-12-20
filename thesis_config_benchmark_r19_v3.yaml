@@ -1,0 +1,73 @@
+seed: 42
+
+paths:
+  work_dir: work_benchmark_r19_v3
+  benchmark_json: Benchmark_dataset.json
+  tspec_dir: /Users/rks364@apac.comcast.com/Downloads/Professor_inputs/thesis/TSpec-LLM/3GPP-clean
+
+ollama:
+  host: http://localhost:11434
+  num_ctx: 8192
+  keep_alive: 5m
+  timeout_s: 900
+  max_retries: 3
+  gen_max_tokens: 512
+
+openai:
+  reasoning_effort: medium
+  timeout_s: 60
+  max_retries: 6
+  usage_ledger: true
+
+models:
+  generator: openai:gpt-6.3-astra
+  generator_hf_tokenizer: Qwen/Qwen2.5-7B-Instruct
+  verifier: openai:gpt-6.1-terra
+  evaluator: openai:gpt-6.2-sol
+  kg_extractor: openai:gpt-6-luna
+
+encoders:
+  device: mps
+  embedder: BAAI/bge-base-en-v1.5
+  pool_dense: intfloat/e5-base-v2
+  reranker: BAAI/bge-reranker-base
+
+corpus:
+  release: 19
+  specs: ["38.104", "38.523-1", "38.799"]
+  min_tokens: 300
+  max_tokens: 500
+  skip_sections: ["contents", "foreword"]
+
+benchmark:
+  protocol: human-r19-v3
+  dev_fraction: 0.20
+  approved_only: true
+  prior_work_dirs: [work_benchmark_r19, work_benchmark_r19_ollama_archive]
+
+retrieval:
+  candidates: 30
+  rerank_keep: 5
+  rerank_threshold: null
+
+kg:
+  cache_embeddings: true
+  default_variant: {triples: 10, hops: 1, share: 0.20}
+  grid: {triples: [5, 10, 20], hops: [1, 2], share: [0.10, 0.20, 0.30]}
+
+run:
+  repeats: 1
+  generator_workers: 4
+  evaluator_workers: 4
+  prefetch_questions: true
+  budget_tolerance: 0.05
+
+# Unknown prices remain null. Supply verified provider rates before USD reporting.
+pricing:
+  source: null
+  effective_date: null
+  models:
+    openai:gpt-6.3-astra: {input: null, cached_input: null, output: null}
+    openai:gpt-6.1-terra: {input: null, cached_input: null, output: null}
+    openai:gpt-6.2-sol: {input: null, cached_input: null, output: null}
+    openai:gpt-6-luna: {input: null, cached_input: null, output: null}

@@ -4,14 +4,24 @@
 # Archives
 *.zip
 *.tar.gz
+/backup/
+
+# Local credentials and environment
+.env
+.env.*
+!.env.example
+.venv/
 
 # Documents
 *.pdf
 *.docx
 *.doc
+!/Sudalai_Rajabhupati_Kuthalingam_92200279_Master_Thesis.docx
+!/Sudalai_Rajabhupati_Kuthalingam_92200279_Master_Thesis.pdf
 
 # State files
 *.json
+!Benchmark_dataset.json
 execution_state.json
 _STATE_FILES_INDEX.txt
 
@@ -54,3 +64,36 @@ TSpec-LLM/
 
 # Results (optional - include if needed)
 # work_*/
+
+# Publish the benchmark and compact reports, not raw logs, indexes or caches.
+/work_benchmark_r19_v3/*
+!/work_benchmark_r19_v3/questions_all.jsonl
+!/work_benchmark_r19_v3/corpus_manifest.json
+!/work_benchmark_r19_v3/split/
+/work_benchmark_r19_v3/split/*
+!/work_benchmark_r19_v3/split/FROZEN.json
+!/work_benchmark_r19_v3/split/dev_ids.txt
+!/work_benchmark_r19_v3/split/test_ids.txt
+!/work_benchmark_r19_v3/runs/
+/work_benchmark_r19_v3/runs/*
+!/work_benchmark_r19_v3/runs/protocol.json
+!/work_benchmark_r19_v3/runs/dev/
+!/work_benchmark_r19_v3/runs/test/
+/work_benchmark_r19_v3/runs/dev/*
+/work_benchmark_r19_v3/runs/test/*
+!/work_benchmark_r19_v3/runs/dev/cost_*.csv
+!/work_benchmark_r19_v3/runs/dev/cost_*.json
+!/work_benchmark_r19_v3/runs/dev/summary_*.csv
+!/work_benchmark_r19_v3/runs/dev/metrics_*.csv
+!/work_benchmark_r19_v3/runs/dev/evaluation_*.json
+!/work_benchmark_r19_v3/runs/dev/plan_*.json
+!/work_benchmark_r19_v3/runs/dev/rerank_threshold.json
+!/work_benchmark_r19_v3/runs/dev/selected_variants.json
+!/work_benchmark_r19_v3/runs/test/cost_test-main.csv
+!/work_benchmark_r19_v3/runs/test/cost_test-main.json
+!/work_benchmark_r19_v3/runs/test/summary_test-main.csv
+!/work_benchmark_r19_v3/runs/test/metrics_test-main.csv
+!/work_benchmark_r19_v3/runs/test/evaluation_test-main.json
+!/work_benchmark_r19_v3/runs/test/plan_test-main.json
+!/work_benchmark_r19_v3/runs/test/report_status.json
+!/work_benchmark_r19_v3/runs/test/stats_*.csv

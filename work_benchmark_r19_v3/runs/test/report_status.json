@@ -1,0 +1,16 @@
+{
+  "protocol_id": "45eab8c9a7c8018a76bea6c6a0c17c99264180f1ec67e9b7903fc03187116b12",
+  "status": "complete adapted-benchmark report",
+  "primary_contrast": "C:t10-h1-g20:matched - B:-:-",
+  "repeats": 1,
+  "limitations": [
+    "Prior exposure recorded from available run logs, not a guarantee of unseen questions",
+    "Reused coarse corpus includes curated benchmark evidence passages",
+    "Historical KG billing and memory usage are unavailable, not zero",
+    "Clause-aware rechunking and independent manual graph audit remain outstanding"
+  ],
+  "ratios": "Quality percentage points per additional resource; undefined for zero/negative denominators",
+  "timing": "Measured stage-sum latency under configured concurrent load; not isolated serial latency",
+  "graph_timing": "Cached embeddings; per-question ranking work attributed to each variant even when reused",
+  "pricing_complete": false
+}

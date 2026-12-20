@@ -1,0 +1,193 @@
+{
+  "as_of": "2026-12-20T10:12:31",
+  "work_dir": "work_benchmark_r19_v3",
+  "pricing": {
+    "source": "https://developers.openai.com/api/docs/pricing",
+    "cache_source": "https://developers.openai.com/api/docs/guides/prompt-caching",
+    "observed_date": "2026-12-19",
+    "currency": "USD",
+    "service_tier_assumption": "Standard",
+    "cache_lifetime_assumption": "30m",
+    "maximum_input_tokens": 272000,
+    "units": "per_million_tokens",
+    "models": {
+      "openai:gpt-6.3-astra": {
+        "input": 8.0,
+        "cached_input": 0.4,
+        "cache_write": 10.0,
+        "output": 40.0
+      },
+      "openai:gpt-6.2-sol": {
+        "input": 2.0,
+        "cached_input": 0.1,
+        "cache_write": 2.5,
+        "output": 10.0
+      },
+      "openai:gpt-6.1-terra": {
+        "input": 1.0,
+        "cached_input": 0.05,
+        "cache_write": 1.25,
+        "output": 5.0
+      },
+      "openai:gpt-6-luna": {
+        "input": 0.1,
+        "cached_input": 0.01,
+        "cache_write": 0.125,
+        "output": 0.5
+      }
+    }
+  },
+  "scope": "Current work directory only; historical KG and previous experiment runs excluded",
+  "billing_status": "List-price estimate, not an invoice; assumes Standard service and default 30m cache writes",
+  "exclusions": [
+    "Unlogged/unknown-usage calls",
+    "Account discounts, tax and regional/private-processing premiums"
+  ],
+  "current_run_roles": {
+    "generator": {
+      "attempts": 6673,
+      "priced_attempts": 6673,
+      "known_cost_usd": 133.9014004
+    },
+    "evaluator": {
+      "attempts": 6690,
+      "priced_attempts": 6680,
+      "known_cost_usd": 58.182910299999946
+    }
+  },
+  "current_run_known_cost_usd": 192.08431069999995,
+  "unknown_usage_attempts": 10,
+  "snapshot_incomplete_lines_skipped": [],
+  "plan": "test-main",
+  "planned_answers": 4823,
+  "completed_answers": 4823,
+  "conditions": [
+    {
+      "cond": "0:-:-",
+      "answers": 371,
+      "generation_cost_usd": 4.799216,
+      "evaluation_cost_usd": 1.721568,
+      "mean_generation_usd": 0.012935892183288411,
+      "generation_usd_per_1000_questions": 12.935892183288411
+    },
+    {
+      "cond": "A:-:matched",
+      "answers": 371,
+      "generation_cost_usd": 7.7337016,
+      "evaluation_cost_usd": 3.2453555,
+      "mean_generation_usd": 0.020845556873315362,
+      "generation_usd_per_1000_questions": 20.845556873315363
+    },
+    {
+      "cond": "A:-:overhead",
+      "answers": 371,
+      "generation_cost_usd": 10.7272204,
+      "evaluation_cost_usd": 3.9337764,
+      "mean_generation_usd": 0.028914340700808627,
+      "generation_usd_per_1000_questions": 28.914340700808626
+    },
+    {
+      "cond": "B:-:-",
+      "answers": 371,
+      "generation_cost_usd": 6.3290116,
+      "evaluation_cost_usd": 3.25209,
+      "mean_generation_usd": 0.017059330458221025,
+      "generation_usd_per_1000_questions": 17.059330458221027
+    },
+    {
+      "cond": "C:t10-h1-g20:matched",
+      "answers": 371,
+      "generation_cost_usd": 8.3499696,
+      "evaluation_cost_usd": 3.244906,
+      "mean_generation_usd": 0.022506656603773583,
+      "generation_usd_per_1000_questions": 22.506656603773585
+    },
+    {
+      "cond": "C:t10-h1-g20:overhead",
+      "answers": 371,
+      "generation_cost_usd": 9.4371568,
+      "evaluation_cost_usd": 3.501367,
+      "mean_generation_usd": 0.025437080323450136,
+      "generation_usd_per_1000_questions": 25.437080323450136
+    },
+    {
+      "cond": "C:t5-h2-g20:matched",
+      "answers": 371,
+      "generation_cost_usd": 8.51918,
+      "evaluation_cost_usd": 3.2323679,
+      "mean_generation_usd": 0.022962749326145553,
+      "generation_usd_per_1000_questions": 22.962749326145552
+    },
+    {
+      "cond": "C:t5-h2-g20:overhead",
+      "answers": 371,
+      "generation_cost_usd": 9.1727524,
+      "evaluation_cost_usd": 3.4221777,
+      "mean_generation_usd": 0.0247244,
+      "generation_usd_per_1000_questions": 24.7244
+    },
+    {
+      "cond": "D:t10-h1-g20:matched",
+      "answers": 371,
+      "generation_cost_usd": 6.1559284,
+      "evaluation_cost_usd": 3.1962305,
+      "mean_generation_usd": 0.016592798921832883,
+      "generation_usd_per_1000_questions": 16.592798921832884
+    },
+    {
+      "cond": "RAND:t10-h1-g20:matched",
+      "answers": 371,
+      "generation_cost_usd": 8.590508,
+      "evaluation_cost_usd": 3.209279,
+      "mean_generation_usd": 0.02315500808625337,
+      "generation_usd_per_1000_questions": 23.155008086253368
+    },
+    {
+      "cond": "RAND:t10-h1-g20:overhead",
+      "answers": 371,
+      "generation_cost_usd": 9.598908,
+      "evaluation_cost_usd": 3.461291,
+      "mean_generation_usd": 0.02587306738544474,
+      "generation_usd_per_1000_questions": 25.87306738544474
+    },
+    {
+      "cond": "UNF:t10-h1-g20:matched",
+      "answers": 371,
+      "generation_cost_usd": 8.551952,
+      "evaluation_cost_usd": 3.207271,
+      "mean_generation_usd": 0.023051083557951484,
+      "generation_usd_per_1000_questions": 23.05108355795148
+    },
+    {
+      "cond": "UNF:t10-h1-g20:overhead",
+      "answers": 371,
+      "generation_cost_usd": 9.636724,
+      "evaluation_cost_usd": 3.4712065,
+      "mean_generation_usd": 0.025974997304582206,
+      "generation_usd_per_1000_questions": 25.974997304582207
+    }
+  ],
+  "paired_inference_costs": [
+    {
+      "contrast": "C:t10-h1-g20:matched - B:-:-",
+      "paired_answers": 371,
+      "mean_extra_generation_usd": 0.00544732614555256
+    },
+    {
+      "contrast": "C:t10-h1-g20:overhead - B:-:-",
+      "paired_answers": 371,
+      "mean_extra_generation_usd": 0.008377749865229111
+    },
+    {
+      "contrast": "C:t5-h2-g20:matched - B:-:-",
+      "paired_answers": 371,
+      "mean_extra_generation_usd": 0.005903418867924529
+    },
+    {
+      "contrast": "C:t5-h2-g20:overhead - B:-:-",
+      "paired_answers": 371,
+      "mean_extra_generation_usd": 0.007665069541778976
+    }
+  ],
+  "method": "Input split into uncached/read/write tokens; completion tokens already include reasoning"
+}

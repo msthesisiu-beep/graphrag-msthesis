@@ -1,0 +1,311 @@
+{
+  "as_of": "2026-12-20T10:12:30",
+  "work_dir": "work_benchmark_r19_v3",
+  "pricing": {
+    "source": "https://developers.openai.com/api/docs/pricing",
+    "cache_source": "https://developers.openai.com/api/docs/guides/prompt-caching",
+    "observed_date": "2026-12-19",
+    "currency": "USD",
+    "service_tier_assumption": "Standard",
+    "cache_lifetime_assumption": "30m",
+    "maximum_input_tokens": 272000,
+    "units": "per_million_tokens",
+    "models": {
+      "openai:gpt-6.3-astra": {
+        "input": 8.0,
+        "cached_input": 0.4,
+        "cache_write": 10.0,
+        "output": 40.0
+      },
+      "openai:gpt-6.2-sol": {
+        "input": 2.0,
+        "cached_input": 0.1,
+        "cache_write": 2.5,
+        "output": 10.0
+      },
+      "openai:gpt-6.1-terra": {
+        "input": 1.0,
+        "cached_input": 0.05,
+        "cache_write": 1.25,
+        "output": 5.0
+      },
+      "openai:gpt-6-luna": {
+        "input": 0.1,
+        "cached_input": 0.01,
+        "cache_write": 0.125,
+        "output": 0.5
+      }
+    }
+  },
+  "scope": "Current work directory only; historical KG and previous experiment runs excluded",
+  "billing_status": "List-price estimate, not an invoice; assumes Standard service and default 30m cache writes",
+  "exclusions": [
+    "Unlogged/unknown-usage calls",
+    "Account discounts, tax and regional/private-processing premiums"
+  ],
+  "current_run_roles": {
+    "generator": {
+      "attempts": 6673,
+      "priced_attempts": 6673,
+      "known_cost_usd": 133.9014004
+    },
+    "evaluator": {
+      "attempts": 6690,
+      "priced_attempts": 6680,
+      "known_cost_usd": 58.182910299999946
+    }
+  },
+  "current_run_known_cost_usd": 192.08431069999995,
+  "unknown_usage_attempts": 10,
+  "snapshot_incomplete_lines_skipped": [],
+  "plan": "dev-grid",
+  "planned_answers": 1805,
+  "completed_answers": 1805,
+  "conditions": [
+    {
+      "cond": "B:-:-",
+      "answers": 95,
+      "generation_cost_usd": 2.1631732,
+      "evaluation_cost_usd": 0.8396817,
+      "mean_generation_usd": 0.022770244210526317,
+      "generation_usd_per_1000_questions": 22.770244210526318
+    },
+    {
+      "cond": "C:t10-h1-g10:matched",
+      "answers": 95,
+      "generation_cost_usd": 1.179858,
+      "evaluation_cost_usd": 0.8387249999999999,
+      "mean_generation_usd": 0.012419557894736843,
+      "generation_usd_per_1000_questions": 12.419557894736844
+    },
+    {
+      "cond": "C:t10-h1-g20:matched",
+      "answers": 95,
+      "generation_cost_usd": 1.250242,
+      "evaluation_cost_usd": 0.8361184,
+      "mean_generation_usd": 0.013160442105263159,
+      "generation_usd_per_1000_questions": 13.16044210526316
+    },
+    {
+      "cond": "C:t10-h1-g30:matched",
+      "answers": 95,
+      "generation_cost_usd": 1.650344,
+      "evaluation_cost_usd": 0.84134,
+      "mean_generation_usd": 0.017372042105263157,
+      "generation_usd_per_1000_questions": 17.37204210526316
+    },
+    {
+      "cond": "C:t10-h2-g10:matched",
+      "answers": 95,
+      "generation_cost_usd": 1.0443852,
+      "evaluation_cost_usd": 0.8219843,
+      "mean_generation_usd": 0.010993528421052631,
+      "generation_usd_per_1000_questions": 10.99352842105263
+    },
+    {
+      "cond": "C:t10-h2-g20:matched",
+      "answers": 95,
+      "generation_cost_usd": 1.2000116,
+      "evaluation_cost_usd": 0.8299375,
+      "mean_generation_usd": 0.01263170105263158,
+      "generation_usd_per_1000_questions": 12.631701052631579
+    },
+    {
+      "cond": "C:t10-h2-g30:matched",
+      "answers": 95,
+      "generation_cost_usd": 1.6317456,
+      "evaluation_cost_usd": 0.8158849,
+      "mean_generation_usd": 0.01717626947368421,
+      "generation_usd_per_1000_questions": 17.17626947368421
+    },
+    {
+      "cond": "C:t20-h1-g10:matched",
+      "answers": 95,
+      "generation_cost_usd": 1.1054148,
+      "evaluation_cost_usd": 0.8267011,
+      "mean_generation_usd": 0.011635945263157895,
+      "generation_usd_per_1000_questions": 11.635945263157895
+    },
+    {
+      "cond": "C:t20-h1-g20:matched",
+      "answers": 95,
+      "generation_cost_usd": 1.3087912,
+      "evaluation_cost_usd": 0.8189428,
+      "mean_generation_usd": 0.01377674947368421,
+      "generation_usd_per_1000_questions": 13.776749473684209
+    },
+    {
+      "cond": "C:t20-h1-g30:matched",
+      "answers": 95,
+      "generation_cost_usd": 1.775292,
+      "evaluation_cost_usd": 0.8293299,
+      "mean_generation_usd": 0.018687284210526317,
+      "generation_usd_per_1000_questions": 18.687284210526318
+    },
+    {
+      "cond": "C:t20-h2-g10:matched",
+      "answers": 95,
+      "generation_cost_usd": 1.2241516,
+      "evaluation_cost_usd": 0.8277331,
+      "mean_generation_usd": 0.012885806315789472,
+      "generation_usd_per_1000_questions": 12.885806315789473
+    },
+    {
+      "cond": "C:t20-h2-g20:matched",
+      "answers": 95,
+      "generation_cost_usd": 1.3541224,
+      "evaluation_cost_usd": 0.804963,
+      "mean_generation_usd": 0.01425392,
+      "generation_usd_per_1000_questions": 14.253919999999999
+    },
+    {
+      "cond": "C:t20-h2-g30:matched",
+      "answers": 95,
+      "generation_cost_usd": 1.8172352,
+      "evaluation_cost_usd": 0.8239619,
+      "mean_generation_usd": 0.01912879157894737,
+      "generation_usd_per_1000_questions": 19.128791578947368
+    },
+    {
+      "cond": "C:t5-h1-g10:matched",
+      "answers": 95,
+      "generation_cost_usd": 1.1611152,
+      "evaluation_cost_usd": 0.8098983,
+      "mean_generation_usd": 0.012222265263157894,
+      "generation_usd_per_1000_questions": 12.222265263157894
+    },
+    {
+      "cond": "C:t5-h1-g20:matched",
+      "answers": 95,
+      "generation_cost_usd": 1.2257612,
+      "evaluation_cost_usd": 0.8313548,
+      "mean_generation_usd": 0.01290274947368421,
+      "generation_usd_per_1000_questions": 12.90274947368421
+    },
+    {
+      "cond": "C:t5-h1-g30:matched",
+      "answers": 95,
+      "generation_cost_usd": 1.4281492,
+      "evaluation_cost_usd": 0.834431,
+      "mean_generation_usd": 0.01503314947368421,
+      "generation_usd_per_1000_questions": 15.033149473684212
+    },
+    {
+      "cond": "C:t5-h2-g10:matched",
+      "answers": 95,
+      "generation_cost_usd": 1.0335032,
+      "evaluation_cost_usd": 0.8386598,
+      "mean_generation_usd": 0.010878981052631579,
+      "generation_usd_per_1000_questions": 10.878981052631577
+    },
+    {
+      "cond": "C:t5-h2-g20:matched",
+      "answers": 95,
+      "generation_cost_usd": 1.1610076,
+      "evaluation_cost_usd": 0.8221447,
+      "mean_generation_usd": 0.012221132631578948,
+      "generation_usd_per_1000_questions": 12.221132631578948
+    },
+    {
+      "cond": "C:t5-h2-g30:matched",
+      "answers": 95,
+      "generation_cost_usd": 1.342586,
+      "evaluation_cost_usd": 0.8023159,
+      "mean_generation_usd": 0.014132484210526316,
+      "generation_usd_per_1000_questions": 14.132484210526316
+    }
+  ],
+  "paired_inference_costs": [
+    {
+      "contrast": "C:t10-h1-g10:matched - B:-:-",
+      "paired_answers": 95,
+      "mean_extra_generation_usd": -0.010350686315789474
+    },
+    {
+      "contrast": "C:t10-h1-g20:matched - B:-:-",
+      "paired_answers": 95,
+      "mean_extra_generation_usd": -0.009609802105263158
+    },
+    {
+      "contrast": "C:t10-h1-g30:matched - B:-:-",
+      "paired_answers": 95,
+      "mean_extra_generation_usd": -0.005398202105263158
+    },
+    {
+      "contrast": "C:t10-h2-g10:matched - B:-:-",
+      "paired_answers": 95,
+      "mean_extra_generation_usd": -0.011776715789473686
+    },
+    {
+      "contrast": "C:t10-h2-g20:matched - B:-:-",
+      "paired_answers": 95,
+      "mean_extra_generation_usd": -0.010138543157894737
+    },
+    {
+      "contrast": "C:t10-h2-g30:matched - B:-:-",
+      "paired_answers": 95,
+      "mean_extra_generation_usd": -0.005593974736842105
+    },
+    {
+      "contrast": "C:t20-h1-g10:matched - B:-:-",
+      "paired_answers": 95,
+      "mean_extra_generation_usd": -0.01113429894736842
+    },
+    {
+      "contrast": "C:t20-h1-g20:matched - B:-:-",
+      "paired_answers": 95,
+      "mean_extra_generation_usd": -0.008993494736842104
+    },
+    {
+      "contrast": "C:t20-h1-g30:matched - B:-:-",
+      "paired_answers": 95,
+      "mean_extra_generation_usd": -0.00408296
+    },
+    {
+      "contrast": "C:t20-h2-g10:matched - B:-:-",
+      "paired_answers": 95,
+      "mean_extra_generation_usd": -0.009884437894736843
+    },
+    {
+      "contrast": "C:t20-h2-g20:matched - B:-:-",
+      "paired_answers": 95,
+      "mean_extra_generation_usd": -0.008516324210526317
+    },
+    {
+      "contrast": "C:t20-h2-g30:matched - B:-:-",
+      "paired_answers": 95,
+      "mean_extra_generation_usd": -0.0036414526315789474
+    },
+    {
+      "contrast": "C:t5-h1-g10:matched - B:-:-",
+      "paired_answers": 95,
+      "mean_extra_generation_usd": -0.010547978947368423
+    },
+    {
+      "contrast": "C:t5-h1-g20:matched - B:-:-",
+      "paired_answers": 95,
+      "mean_extra_generation_usd": -0.009867494736842106
+    },
+    {
+      "contrast": "C:t5-h1-g30:matched - B:-:-",
+      "paired_answers": 95,
+      "mean_extra_generation_usd": -0.0077370947368421055
+    },
+    {
+      "contrast": "C:t5-h2-g10:matched - B:-:-",
+      "paired_answers": 95,
+      "mean_extra_generation_usd": -0.011891263157894736
+    },
+    {
+      "contrast": "C:t5-h2-g20:matched - B:-:-",
+      "paired_answers": 95,
+      "mean_extra_generation_usd": -0.010549111578947369
+    },
+    {
+      "contrast": "C:t5-h2-g30:matched - B:-:-",
+      "paired_answers": 95,
+      "mean_extra_generation_usd": -0.00863776
+    }
+  ],
+  "method": "Input split into uncached/read/write tokens; completion tokens already include reasoning"
+}

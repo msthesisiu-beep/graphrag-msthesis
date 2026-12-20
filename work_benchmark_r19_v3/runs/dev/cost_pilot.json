@@ -1,0 +1,167 @@
+{
+  "as_of": "2026-12-20T10:12:29",
+  "work_dir": "work_benchmark_r19_v3",
+  "pricing": {
+    "source": "https://developers.openai.com/api/docs/pricing",
+    "cache_source": "https://developers.openai.com/api/docs/guides/prompt-caching",
+    "observed_date": "2026-12-19",
+    "currency": "USD",
+    "service_tier_assumption": "Standard",
+    "cache_lifetime_assumption": "30m",
+    "maximum_input_tokens": 272000,
+    "units": "per_million_tokens",
+    "models": {
+      "openai:gpt-6.3-astra": {
+        "input": 8.0,
+        "cached_input": 0.4,
+        "cache_write": 10.0,
+        "output": 40.0
+      },
+      "openai:gpt-6.2-sol": {
+        "input": 2.0,
+        "cached_input": 0.1,
+        "cache_write": 2.5,
+        "output": 10.0
+      },
+      "openai:gpt-6.1-terra": {
+        "input": 1.0,
+        "cached_input": 0.05,
+        "cache_write": 1.25,
+        "output": 5.0
+      },
+      "openai:gpt-6-luna": {
+        "input": 0.1,
+        "cached_input": 0.01,
+        "cache_write": 0.125,
+        "output": 0.5
+      }
+    }
+  },
+  "scope": "Current work directory only; historical KG and previous experiment runs excluded",
+  "billing_status": "List-price estimate, not an invoice; assumes Standard service and default 30m cache writes",
+  "exclusions": [
+    "Unlogged/unknown-usage calls",
+    "Account discounts, tax and regional/private-processing premiums"
+  ],
+  "current_run_roles": {
+    "generator": {
+      "attempts": 6673,
+      "priced_attempts": 6673,
+      "known_cost_usd": 133.9014004
+    },
+    "evaluator": {
+      "attempts": 6690,
+      "priced_attempts": 6680,
+      "known_cost_usd": 58.182910299999946
+    }
+  },
+  "current_run_known_cost_usd": 192.08431069999995,
+  "unknown_usage_attempts": 10,
+  "snapshot_incomplete_lines_skipped": [],
+  "plan": "pilot",
+  "planned_answers": 55,
+  "completed_answers": 55,
+  "conditions": [
+    {
+      "cond": "0:-:-",
+      "answers": 5,
+      "generation_cost_usd": 0.049448,
+      "evaluation_cost_usd": 0.017086,
+      "mean_generation_usd": 0.0098896,
+      "generation_usd_per_1000_questions": 9.8896
+    },
+    {
+      "cond": "A:-:matched",
+      "answers": 5,
+      "generation_cost_usd": 0.0244592,
+      "evaluation_cost_usd": 0.0320586,
+      "mean_generation_usd": 0.00489184,
+      "generation_usd_per_1000_questions": 4.89184
+    },
+    {
+      "cond": "A:-:overhead",
+      "answers": 5,
+      "generation_cost_usd": 0.0249128,
+      "evaluation_cost_usd": 0.031453,
+      "mean_generation_usd": 0.00498256,
+      "generation_usd_per_1000_questions": 4.982559999999999
+    },
+    {
+      "cond": "B:-:-",
+      "answers": 5,
+      "generation_cost_usd": 0.023475199999999998,
+      "evaluation_cost_usd": 0.036014199999999996,
+      "mean_generation_usd": 0.004695039999999999,
+      "generation_usd_per_1000_questions": 4.69504
+    },
+    {
+      "cond": "C:t10-h1-g20:matched",
+      "answers": 5,
+      "generation_cost_usd": 0.0241188,
+      "evaluation_cost_usd": 0.0335059,
+      "mean_generation_usd": 0.00482376,
+      "generation_usd_per_1000_questions": 4.82376
+    },
+    {
+      "cond": "C:t10-h1-g20:overhead",
+      "answers": 5,
+      "generation_cost_usd": 0.0267152,
+      "evaluation_cost_usd": 0.0436725,
+      "mean_generation_usd": 0.00534304,
+      "generation_usd_per_1000_questions": 5.34304
+    },
+    {
+      "cond": "D:t10-h1-g20:matched",
+      "answers": 5,
+      "generation_cost_usd": 0.0224724,
+      "evaluation_cost_usd": 0.0273491,
+      "mean_generation_usd": 0.00449448,
+      "generation_usd_per_1000_questions": 4.49448
+    },
+    {
+      "cond": "RAND:t10-h1-g20:matched",
+      "answers": 5,
+      "generation_cost_usd": 0.023253199999999998,
+      "evaluation_cost_usd": 0.041755,
+      "mean_generation_usd": 0.004650639999999999,
+      "generation_usd_per_1000_questions": 4.65064
+    },
+    {
+      "cond": "RAND:t10-h1-g20:overhead",
+      "answers": 5,
+      "generation_cost_usd": 0.023097600000000003,
+      "evaluation_cost_usd": 0.0437025,
+      "mean_generation_usd": 0.00461952,
+      "generation_usd_per_1000_questions": 4.6195200000000005
+    },
+    {
+      "cond": "UNF:t10-h1-g20:matched",
+      "answers": 5,
+      "generation_cost_usd": 0.0242928,
+      "evaluation_cost_usd": 0.039080000000000004,
+      "mean_generation_usd": 0.00485856,
+      "generation_usd_per_1000_questions": 4.85856
+    },
+    {
+      "cond": "UNF:t10-h1-g20:overhead",
+      "answers": 5,
+      "generation_cost_usd": 0.023631199999999998,
+      "evaluation_cost_usd": 0.04396,
+      "mean_generation_usd": 0.00472624,
+      "generation_usd_per_1000_questions": 4.72624
+    }
+  ],
+  "paired_inference_costs": [
+    {
+      "contrast": "C:t10-h1-g20:matched - B:-:-",
+      "paired_answers": 5,
+      "mean_extra_generation_usd": 0.00012872000000000014
+    },
+    {
+      "contrast": "C:t10-h1-g20:overhead - B:-:-",
+      "paired_answers": 5,
+      "mean_extra_generation_usd": 0.0006480000000000004
+    }
+  ],
+  "method": "Input split into uncached/read/write tokens; completion tokens already include reasoning"
+}

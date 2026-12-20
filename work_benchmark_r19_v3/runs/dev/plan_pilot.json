@@ -1,0 +1,29 @@
+{
+  "protocol_id": "45eab8c9a7c8018a76bea6c6a0c17c99264180f1ec67e9b7903fc03187116b12",
+  "question_ids": [
+    "R19-38104-001",
+    "R19-38104-002",
+    "R19-38104-003",
+    "R19-38104-004",
+    "R19-38104-005"
+  ],
+  "conditions": [
+    "0:-:-",
+    "A:-:matched",
+    "A:-:overhead",
+    "B:-:-",
+    "C:t10-h1-g20:matched",
+    "C:t10-h1-g20:overhead",
+    "D:t10-h1-g20:matched",
+    "RAND:t10-h1-g20:matched",
+    "RAND:t10-h1-g20:overhead",
+    "UNF:t10-h1-g20:matched",
+    "UNF:t10-h1-g20:overhead"
+  ],
+  "variants": [
+    "t10-h1-g20"
+  ],
+  "repeats": 1,
+  "threshold": 0.9954439401626587,
+  "exploratory_default_only": false
+}

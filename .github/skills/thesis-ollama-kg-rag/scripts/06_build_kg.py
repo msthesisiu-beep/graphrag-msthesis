@@ -14,6 +14,7 @@ import pickle
 import re
 import time
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor, as_completed
 
 import networkx as nx
 from tqdm import tqdm
@@ -59,6 +60,11 @@ def triple_id(s: str, r: str, o: str, pid: str) -> str:
     return hashlib.sha1(f"{s}|{r}|{o}|{pid}".encode()).hexdigest()[:12]
 
 
+def workers(cfg: dict) -> int:
+    """Parallel API calls; only meaningful for hosted models (local Ollama stays sequential)."""
+    return int(cfg["kg"].get("workers", 1))
+
+
 def extract(cfg: dict, limit: int | None) -> None:
     R = Retriever(cfg)
     k = cfg["kg"]
@@ -73,7 +79,7 @@ def extract(cfg: dict, limit: int | None) -> None:
     R.release_models()
     schema = kg_extract_schema(k["entity_types"], k["relations"], k["max_triples_per_passage"])
     warmup(cfg, "kg_extractor")
-    for pid in tqdm(todo):
+    def one(pid: str) -> dict:
         t0 = time.perf_counter()
         try:
             r = llm(cfg, "kg_extractor", kg_extract_messages(R.by_id[pid], k["entity_types"], k["relations"],
@@ -85,7 +91,12 @@ def extract(cfg: dict, limit: int | None) -> None:
         except Exception as e:
             rec = {"passage_id": pid, "status": "error", "error": str(e)[:300]}
         rec["seconds"] = round(time.perf_counter() - t0, 2)
-        append_jsonl(out, [rec])
+        return rec
+
+    with ThreadPoolExecutor(max_workers=workers(cfg)) as ex:
+        futs = [ex.submit(one, pid) for pid in todo]
+        for f in tqdm(as_completed(futs), total=len(futs)):
+            append_jsonl(out, [f.result()])  # single writer thread keeps the log consistent
     latest = {r["passage_id"]: r for r in read_jsonl(out)}
     errors = [pid for pid in todo if latest.get(pid, {}).get("status") != "ok"]
     if errors:
@@ -137,7 +148,9 @@ def verify(cfg: dict) -> None:
           f"with {cfg['models']['verifier']}")
     if by_pid:
         warmup(cfg, "verifier")
-    for pid, ts in tqdm(by_pid.items()):
+    def one(item: tuple[str, list[dict]]) -> list[dict]:
+        pid, ts = item
+        rows = []
         for i in range(0, len(ts), 10):
             batch = ts[i:i + 10]
             t0 = time.perf_counter()
@@ -146,13 +159,19 @@ def verify(cfg: dict) -> None:
                 res = {x["index"]: bool(x["entailed"]) for x in (r["json"] or {}).get("results", []) if isinstance(x.get("index"), int)}
                 if len(res) < len(batch):
                     raise RuntimeError("incomplete verifier output")
-                append_jsonl(vout, [{"passage_id": pid, "status": "ok",
-                                     "results": {t["triple_id"]: res.get(j, False) for j, t in enumerate(batch)},
-                                     "seconds": round(time.perf_counter() - t0, 3),
-                                     "in_tokens": r["in_tokens"], "out_tokens": r["out_tokens"]}])
+                rows.append({"passage_id": pid, "status": "ok",
+                             "results": {t["triple_id"]: res.get(j, False) for j, t in enumerate(batch)},
+                             "seconds": round(time.perf_counter() - t0, 3),
+                             "in_tokens": r["in_tokens"], "out_tokens": r["out_tokens"]})
             except Exception as e:
-                append_jsonl(vout, [{"passage_id": pid, "status": "error", "error": str(e)[:300],
-                                     "seconds": round(time.perf_counter() - t0, 3)}])
+                rows.append({"passage_id": pid, "status": "error", "error": str(e)[:300],
+                             "seconds": round(time.perf_counter() - t0, 3)})
+        return rows
+
+    with ThreadPoolExecutor(max_workers=workers(cfg)) as ex:
+        futs = [ex.submit(one, item) for item in by_pid.items()]
+        for f in tqdm(as_completed(futs), total=len(futs)):
+            append_jsonl(vout, f.result())
     for r in read_jsonl(vout):
         if r["status"] == "ok":
             verdicts.update(r["results"])

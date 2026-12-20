@@ -1,0 +1,7 @@
+{
+  "protocol_id": "45eab8c9a7c8018a76bea6c6a0c17c99264180f1ec67e9b7903fc03187116b12",
+  "variants": [
+    "t5-h2-g20"
+  ],
+  "rule": "Highest mean dev fact coverage; ties: tokens, latency, lexical variant"
+}

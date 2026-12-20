@@ -1,0 +1,110 @@
+{
+  "version": "human-r19-v3",
+  "config": {
+    "seed": 42,
+    "paths": {
+      "work_dir": "work_benchmark_r19_v3",
+      "benchmark_json": "Benchmark_dataset.json",
+      "tspec_dir": "/Users/rks364@apac.comcast.com/Downloads/Professor_inputs/thesis/TSpec-LLM/3GPP-clean"
+    },
+    "ollama": {
+      "host": "http://localhost:11434",
+      "num_ctx": 8192,
+      "keep_alive": "5m",
+      "timeout_s": 900,
+      "max_retries": 3,
+      "gen_max_tokens": 512
+    },
+    "openai": {
+      "reasoning_effort": "medium",
+      "timeout_s": 60,
+      "max_retries": 6,
+      "usage_ledger": true
+    },
+    "models": {
+      "generator": "openai:gpt-6.3-astra",
+      "generator_hf_tokenizer": "Qwen/Qwen2.5-7B-Instruct",
+      "verifier": "openai:gpt-6.1-terra",
+      "evaluator": "openai:gpt-6.2-sol",
+      "kg_extractor": "openai:gpt-6-luna"
+    },
+    "encoders": {
+      "device": "mps",
+      "embedder": "BAAI/bge-base-en-v1.5",
+      "pool_dense": "intfloat/e5-base-v2",
+      "reranker": "BAAI/bge-reranker-base"
+    },
+    "corpus": {
+      "release": 19,
+      "specs": [
+        "38.104",
+        "38.523-1",
+        "38.799"
+      ],
+      "min_tokens": 300,
+      "max_tokens": 500,
+      "skip_sections": [
+        "contents",
+        "foreword"
+      ]
+    },
+    "benchmark": {
+      "protocol": "human-r19-v3",
+      "dev_fraction": 0.2,
+      "approved_only": true,
+      "prior_work_dirs": [
+        "work_benchmark_r19",
+        "work_benchmark_r19_ollama_archive"
+      ]
+    },
+    "retrieval": {
+      "candidates": 30,
+      "rerank_keep": 5,
+      "rerank_threshold": null
+    },
+    "kg": {
+      "cache_embeddings": true,
+      "default_variant": {
+        "triples": 10,
+        "hops": 1,
+        "share": 0.2
+      },
+      "grid": {
+        "triples": [
+          5,
+          10,
+          20
+        ],
+        "hops": [
+          1,
+          2
+        ],
+        "share": [
+          0.1,
+          0.2,
+          0.3
+        ]
+      }
+    },
+    "run": {
+      "repeats": 1,
+      "generator_workers": 4,
+      "evaluator_workers": 4,
+      "prefetch_questions": true,
+      "budget_tolerance": 0.05
+    }
+  },
+  "split_sha256": "1f0787d19c04fd7ccdf15f70423061d7f0f5aa081711e949c5c4a5484dad2630",
+  "code_sha256": {
+    "common.py": "757d071dc8066be43d005547900b68ec927a26f3983a1afe0cab4ab279ce6609",
+    "retrieval.py": "5591e28acf334187633b39eb1668c064cb1abedc6719dfd32a0f5b6679fea071",
+    "prompts.py": "0dbca9db080607211c6eceab778c746fe3315585a7a7c3478e3c558e0e3e1bf5",
+    "07_run_configs.py": "cdb65d0bbe4f47ae66dd7052e690d8d49a621811ca27e3fd0ad0809a36233276",
+    "18_prepare_benchmark.py": "531fe2fc35010da27e62216566e7ef3ffba43c1f026fb4df5e6722ddc64682d8",
+    "19_run_benchmark.py": "a556e8ac1f76d5d65a251d92a07428bfde5878494d1b8c5f82066ccc0b69b45b",
+    "20_evaluate_benchmark.py": "fba56fc7bd8cf1290f91c648cb2adea8e64b101bea4ee05d7233bc933f5e8d19",
+    "22_stats_benchmark.py": "9d1e1636a2337bc00efde9b15b73f034d4d7a52b1980c092114070b74c906cae",
+    "benchmark_protocol.py": "9f34407621c2a3f147d4570553c348cc0f72203cb2601038183164c1dd182125"
+  },
+  "protocol_id": "45eab8c9a7c8018a76bea6c6a0c17c99264180f1ec67e9b7903fc03187116b12"
+}

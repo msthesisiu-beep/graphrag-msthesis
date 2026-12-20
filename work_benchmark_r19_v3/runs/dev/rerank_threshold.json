@@ -1,0 +1,5 @@
+{
+  "threshold": 0.9954439401626587,
+  "rule": "5th percentile of reranker scores of reference passages in dev top-k",
+  "n_scores": 103
+}

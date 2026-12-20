@@ -1,0 +1,82 @@
+{
+  "release": 19,
+  "specs": [
+    "38.104",
+    "38.523-1",
+    "38.799"
+  ],
+  "passages": 9416,
+  "questions": 466,
+  "files": [
+    {
+      "spec": "38.104",
+      "file": "/Users/rks364@apac.comcast.com/Downloads/Professor_inputs/thesis/TSpec-LLM/3GPP-clean/Rel-19/38_series/38104-j00.md",
+      "sha256": "30fafc28ee855265eb8c8ebba5eff051afbbaebda1b8fc89139fac3a2550881c"
+    },
+    {
+      "spec": "38.523-1",
+      "file": "/Users/rks364@apac.comcast.com/Downloads/Professor_inputs/thesis/TSpec-LLM/3GPP-clean/Rel-19/38_series/38523-1-j00_cover.md",
+      "sha256": "253c9c82c114a7b0bb2515238bab555de818db65c4771fb8d66c9670c92dd581"
+    },
+    {
+      "spec": "38.523-1",
+      "file": "/Users/rks364@apac.comcast.com/Downloads/Professor_inputs/thesis/TSpec-LLM/3GPP-clean/Rel-19/38_series/38523-1-j00_s00-s06.md",
+      "sha256": "796053492bbfdba1b323d095c981e0fbdfb26764665af04f1395b4b024ad7d95"
+    },
+    {
+      "spec": "38.523-1",
+      "file": "/Users/rks364@apac.comcast.com/Downloads/Professor_inputs/thesis/TSpec-LLM/3GPP-clean/Rel-19/38_series/38523-1-j00_s0701-s070112.md",
+      "sha256": "3af8a2eec9830e41e2f3c8a35f4151a451880dd6071915de63629348249e240a"
+    },
+    {
+      "spec": "38.523-1",
+      "file": "/Users/rks364@apac.comcast.com/Downloads/Professor_inputs/thesis/TSpec-LLM/3GPP-clean/Rel-19/38_series/38523-1-j00_s070113-s07011325.md",
+      "sha256": "d6691e8276396ae4c2a73968267a44fee19637ebba9fc0aa16d21411cb264154"
+    },
+    {
+      "spec": "38.523-1",
+      "file": "/Users/rks364@apac.comcast.com/Downloads/Professor_inputs/thesis/TSpec-LLM/3GPP-clean/Rel-19/38_series/38523-1-j00_s07011326-s070114.md",
+      "sha256": "e3fb1c8f9d038fe9ce9b02f1059e524a64f7c71ca69a0bc7fbaa8afaccca83d6"
+    },
+    {
+      "spec": "38.523-1",
+      "file": "/Users/rks364@apac.comcast.com/Downloads/Professor_inputs/thesis/TSpec-LLM/3GPP-clean/Rel-19/38_series/38523-1-j00_s070115-s07014.md",
+      "sha256": "4c6b1b74051fc366c48f485480a5977adba4b6153c96fe7b4e3431114c3a119e"
+    },
+    {
+      "spec": "38.523-1",
+      "file": "/Users/rks364@apac.comcast.com/Downloads/Professor_inputs/thesis/TSpec-LLM/3GPP-clean/Rel-19/38_series/38523-1-j00_s08-s0814.md",
+      "sha256": "9c8317b7452599183a249a3d043eb938b7c4c1112ecac580fef5471ac1531399"
+    },
+    {
+      "spec": "38.523-1",
+      "file": "/Users/rks364@apac.comcast.com/Downloads/Professor_inputs/thesis/TSpec-LLM/3GPP-clean/Rel-19/38_series/38523-1-j00_s0815-s08161.md",
+      "sha256": "0398b6f6bb427f01c84a9e03be1758a4ec718cc2a231654d68c748f05c35e298"
+    },
+    {
+      "spec": "38.523-1",
+      "file": "/Users/rks364@apac.comcast.com/Downloads/Professor_inputs/thesis/TSpec-LLM/3GPP-clean/Rel-19/38_series/38523-1-j00_s08162-s0827.md",
+      "sha256": "50e550e686771ecf3ccf2a1d00f394358a0ab2a8ab4e248254582a8f6af016fe"
+    },
+    {
+      "spec": "38.523-1",
+      "file": "/Users/rks364@apac.comcast.com/Downloads/Professor_inputs/thesis/TSpec-LLM/3GPP-clean/Rel-19/38_series/38523-1-j00_s09-s103.md",
+      "sha256": "5788ac710e0f7f130d7295182d86b438525d6adcbaf58ad5b6d75db953f9e7f7"
+    },
+    {
+      "spec": "38.523-1",
+      "file": "/Users/rks364@apac.comcast.com/Downloads/Professor_inputs/thesis/TSpec-LLM/3GPP-clean/Rel-19/38_series/38523-1-j00_s104-s11.md",
+      "sha256": "c52cf0fea585ccc1c780f0c4803a2c5d5bc4f3c0708a1e8152f79712faaa50ae"
+    },
+    {
+      "spec": "38.523-1",
+      "file": "/Users/rks364@apac.comcast.com/Downloads/Professor_inputs/thesis/TSpec-LLM/3GPP-clean/Rel-19/38_series/38523-1-j00_s12-s14.md",
+      "sha256": "82901419af259aff2143794c2547289a38f00951fa4d2b3a2ffc13f26a64a8f1"
+    },
+    {
+      "spec": "38.799",
+      "file": "/Users/rks364@apac.comcast.com/Downloads/Professor_inputs/thesis/TSpec-LLM/3GPP-clean/Rel-19/38_series/38799-j00.md",
+      "sha256": "09d414bdff7266e1a4b8ed2e12f2068f8b1ded336813e2f3e29e88d976c2d7ba"
+    }
+  ]
+}

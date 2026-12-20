@@ -3,10 +3,13 @@ from __future__ import annotations
 
 import hashlib
 import json
+import logging
 import os
 import random
 import re
 import time
+import threading
+import uuid
 import zipfile
 import xml.etree.ElementTree as ET
 from functools import lru_cache
@@ -253,6 +256,8 @@ def llm(cfg: dict, role: str, messages: list[dict], schema: dict | None = None,
     """
     o = cfg["ollama"]
     model = cfg["models"][role]
+    if str(model).startswith("openai:"):
+        return _llm_openai(cfg, role, model[len("openai:"):], messages, schema, seed, max_tokens)
     options = {"temperature": 0, "seed": cfg["seed"] if seed is None else seed, "num_ctx": o["num_ctx"]}
     if max_tokens:
         options["num_predict"] = max_tokens
@@ -280,6 +285,134 @@ def llm(cfg: dict, role: str, messages: list[dict], schema: dict | None = None,
             last_err = e
             time.sleep(2 * (attempt + 1))
     raise RuntimeError(f"{role} ({model}) failed after retries: {last_err}")
+
+
+_OPENAI = None
+_OPENAI_LOCK = threading.Lock()
+_USAGE_LOCK = threading.Lock()
+
+
+def usage_cost(cfg: dict, model: str, usage: dict | None) -> float | None:
+    pricing = cfg.get("pricing", {})
+    rates = pricing.get("models", {}).get(model, {})
+    if (usage is None or not pricing.get("source") or not pricing.get("effective_date")
+            or any(rates.get(k) is None for k in ("input", "cached_input", "output"))):
+        return None
+    if any(not isinstance(rates[k], (int, float)) or rates[k] < 0
+           or not np.isfinite(rates[k]) for k in ("input", "cached_input", "output")):
+        raise ValueError(f"Invalid pricing for {model}")
+    cached = (usage.get("prompt_tokens_details") or {}).get("cached_tokens") or 0
+    prompt, completion = usage["prompt_tokens"], usage["completion_tokens"]
+    if not 0 <= cached <= prompt or completion < 0:
+        raise ValueError("Invalid provider token usage")
+    return ((prompt - cached) * rates["input"] + cached * rates["cached_input"]
+            + completion * rates["output"]) / 1_000_000
+
+
+def log_usage(cfg: dict, row: dict) -> None:
+    if cfg.get("openai", {}).get("usage_ledger", False):
+        with _USAGE_LOCK:
+            append_jsonl(work(cfg, "usage", "api_calls.jsonl"), [row])
+
+
+def _llm_openai(cfg: dict, role: str, model: str, messages: list[dict], schema, seed, max_tokens) -> dict:
+    """OpenAI backend for models configured as `openai:<model>`; same return contract as Ollama."""
+    from openai import APIConnectionError, APIStatusError, OpenAI
+
+    global _OPENAI
+    settings = cfg.get("openai", {})
+    with _OPENAI_LOCK:
+        if _OPENAI is None:
+            _OPENAI = OpenAI(timeout=settings.get("timeout_s", cfg["ollama"]["timeout_s"]),
+                             max_retries=0)  # reads OPENAI_API_KEY
+    o = cfg["ollama"]
+    reasoning = model.startswith(("gpt-5", "gpt-6", "o1", "o3", "o4"))
+    kw = {}
+    if reasoning:
+        # reasoning tokens count against the completion cap, so leave headroom
+        kw["max_completion_tokens"] = (max_tokens or 1024) * 8 + 2048
+        kw["reasoning_effort"] = cfg.get("openai", {}).get("reasoning_effort", "medium")
+    else:
+        kw["temperature"] = 0
+        kw["seed"] = cfg["seed"] if seed is None else seed
+        if max_tokens:
+            kw["max_tokens"] = max_tokens
+    if schema is not None:
+        kw["response_format"] = {"type": "json_schema",
+                                 "json_schema": {"name": "response", "schema": schema, "strict": False}}
+    attempts = settings.get("max_retries", o.get("max_retries", 3))
+    if attempts < 1:
+        raise ValueError("OpenAI max_retries must be at least 1")
+    started = time.perf_counter()
+    call_id = uuid.uuid4().hex
+    for attempt in range(attempts):
+        try:
+            t0 = time.perf_counter()
+            r = _OPENAI.chat.completions.create(model=model, messages=messages, **kw)
+            wall = time.perf_counter() - t0
+            content = r.choices[0].message.content or ""
+            in_est = sum(ntok(cfg, m["content"]) for m in messages)
+            u = r.usage
+            usage = None
+            if u is not None:
+                usage = u.model_dump() if hasattr(u, "model_dump") else {
+                    "prompt_tokens": u.prompt_tokens, "completion_tokens": u.completion_tokens}
+            cost = usage_cost(cfg, f"openai:{model}", usage)
+            total_wall = time.perf_counter() - started
+            log_usage(cfg, {
+                "call_id": call_id, "role": role, "model": f"openai:{model}",
+                "attempt": attempt + 1, "status": "ok", "usage": usage,
+                "cost_usd": cost, "request_wall_s": wall, "call_wall_s": total_wall,
+                "response_id": getattr(r, "id", None), "timestamp": time.time(),
+            })
+            return {
+                "content": content,
+                "json": parse_json(content) if schema is not None else None,
+                "in_tokens": in_est,
+                "in_tokens_ollama": u.prompt_tokens if u else 0,
+                "out_tokens": u.completion_tokens if u else 0,
+                "wall_s": total_wall,
+                "request_wall_s": wall,
+                "retry_wall_s": total_wall - wall,
+                "attempts": attempt + 1,
+                "usage": usage,
+                "cost_usd": cost,
+                "call_id": call_id,
+                "finish_reason": getattr(r.choices[0], "finish_reason", None),
+                "load_s": 0.0,
+                "truncated_risk": False,
+                "model": f"openai:{model}",
+            }
+        except (APIConnectionError, APIStatusError) as exc:
+            log_usage(cfg, {
+                "call_id": call_id, "role": role, "model": f"openai:{model}",
+                "attempt": attempt + 1, "status": "error", "usage": None,
+                "cost_usd": None, "error_type": type(exc).__name__,
+                "request_wall_s": time.perf_counter() - t0, "timestamp": time.time(),
+            })
+            retryable = isinstance(exc, APIConnectionError) or (
+                isinstance(exc, APIStatusError) and
+                (exc.status_code in (408, 409, 429) or exc.status_code >= 500))
+            cause = exc.__cause__
+            detail = f"{type(exc).__name__}: {exc}"
+            if cause is not None:
+                detail += f"; cause={type(cause).__name__}: {cause}"
+            if not retryable or attempt + 1 == attempts:
+                raise RuntimeError(
+                    f"{role} (openai:{model}) failed after {attempt + 1} attempts: {detail}"
+                ) from exc
+            delay = min(60.0, 2.0 ** (attempt + 1)) + random.uniform(0, 1)
+            if isinstance(exc, APIStatusError):
+                retry_after = exc.response.headers.get("retry-after")
+                if retry_after:
+                    try:
+                        delay = max(delay, float(retry_after))
+                    except ValueError:
+                        pass  # HTTP-date headers use the exponential backoff instead.
+            logging.getLogger(__name__).warning(
+                "%s (openai:%s) attempt %s/%s failed: %s; retrying in %.1fs",
+                role, model, attempt + 1, attempts, detail, delay)
+            time.sleep(delay)
 
 
 def unload_ollama_models(cfg: dict, except_model: str | None = None) -> None:
